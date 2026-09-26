@@ -6,7 +6,7 @@
 		"based on a work by Mithgol the Webmaster"
 	],
 	"type": "parserhook",
-	"version": "3.1",
+	"version": "4.1",
 	"descriptionmsg": "mathjax-desc",
 	"url": "https://traditio.wiki/MathJax_for_MediaWiki",
 	"requires": {
@@ -63,16 +63,20 @@
 			"value": true,
 			"description" : "Whether MathJax JavaScript should be attached to wiki pages with formulæ"
 		},
+		"ClientSideScript": {
+			"value": "mathjax/tex-mml-chtml-nofont.js",
+			"description": "MathJax script filename to use in the browser"
+		},
 		"UseCDN": {
 			"value": true,
 			"description": "Whether client-side MathJax should be downloaded from MathJax CDN. Only relevant with $wgmjClientSide. Set to false in Dark Web."
 		},
 		"CDNDistribution": {
-			"value": "https://cdn.jsdelivr.net/npm/mathjax@3/es5",
+			"value": "https://cdn.jsdelivr.net/npm/mathjax@4",
 			"description": "The URL of the CDN distribution of MathJax, without the actual file. Only relevant with $wgmjClientSide = true and $wgmjUseCDN = true."
 		},
 		"LocalDistribution": {
-			"value": "/MathJax/node_modules/mathjax-full/es5",
+			"value": "/MathJax/tex2mml/node_modules/mathjax",
 			"description": "URL of the local MathJax distribution relative to $wgExtensionAssetsPath. Only relevant with $wgmjClientSide = true and $wgmjUseCDN = false."
 		},
 		"ServerSide": {
@@ -98,7 +102,25 @@
 		"MathJax": {
 			"value": {
 				"loader": {
-					"load": [ "input/tex-full", "ui/safe", "[tex]/tagformat" ]
+					"load": [
+						"input/tex",
+						"[tex]/amscd",
+						"[tex]/bbox",
+						"[tex]/braket",
+						"[tex]/cancel",
+						"[tex]/centernot",
+						"[tex]/colortbl",
+						"[tex]/empheq",
+						"[tex]/gensymb",
+						"[tex]/mathtools",
+						"[tex]/mhchem",
+						"[tex]/physics",
+						"[tex]/tagformat",
+						"[tex]/textcomp",
+						"[tex]/upgreek",
+						"[tex]/verb",
+						"ui/safe"
+					]
 				},
 				"options": {
 					"skipHtmlTags": [
@@ -135,14 +157,16 @@
 					"packages": [
 						"ams",
 						"amscd",
-						"autoload",
 						"base",
+						"bbox",
+						"braket",
+						"cancel",
 						"centernot",
 						"colortbl",
-						"configmacros",
 						"empheq",
 						"gensymb",
 						"mathtools",
+						"mhchem",
 						"newcommand",
 						"physics",
 						"require",
@@ -150,8 +174,7 @@
 						"textcomp",
 						"textmacros",
 						"upgreek",
-						"verb"
-					],
+						"verb"					],
 					"inlineMath": [
 						[ "\\(", "\\)" ]
 					],
@@ -159,18 +182,17 @@
 						[ "$$", "$$" ],
 						[ "\\[", "\\]" ]
 					],
-					"processEnvironments": true,
-					"processRefs": true,
 					"tags": "ams",
-					"tagSide": "right",
-					"tagIndent": "0.8em",
-					"useLabelIds": true,
-					"maxMacros": 1000,
 					"maxBuffer": 10240,
 					"macros": []
 				},
 				"chtml": {
 					"scale": 1.25
+				},
+				"output": {
+					"font": "mathjax-pagella",
+					"fontPath": "/js/mathjax/@mathjax/mathjax-pagella-font",
+					"fontExtensions": [ "mathjax-euler" ]
 				}
 			},
 			"description": "MathJax configuration to be used client-side. Only relevant with $wgmjClientSide = true.",
@@ -182,7 +204,7 @@
 		},
 		"AddWikilinks": {
 			"value": false,
-			"description": "Whether TeX command should receive hypelinks to wikipages, according to the setting in MediaWiki:mathjax-pages"
+			"description": "Whether TeX command should receive hyperlinks to wikipages, according to the setting in MediaWiki:mathjax-pages"
 		}
 	}
 }

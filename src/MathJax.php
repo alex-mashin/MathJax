@@ -114,7 +114,7 @@ class MathJax implements
 			}
 		}
 		$options[] = "<($tag)";
-		self::$mathRegex = '/(' . implode( '|', $options ) . ')/';
+		self::$mathRegex = '/(' . implode( '|', $options ) . ')/s';
 		// Regex to screen tags that cannot contain maths:
 		$any_tag = implode( '|', $wgmjMathJax['options']['skipHtmlTags'] );
 		// Should deal with nested tags correctly:
@@ -375,7 +375,9 @@ class MathJax implements
 			// No CDN:
 			$mathjax_domain = self::engine()->serverSideMathJaxDir();
 		}
-		$script = self::engine()->browserMathJaxScriptBasename();
+		//$script = self::engine()->browserMathJaxScriptBasename();
+		global $wgmjClientSideScript;
+		$script = $wgmjClientSideScript;
 		$lang = $skin->getLanguage()->getCode();
 		$output->addScriptFile( "$mathjax_domain/$script?locale=$lang" );
 		self::$alreadyAttached = true;
@@ -610,9 +612,11 @@ class MathJax implements
 				self::msg( 'page', $command )
 			);
 		}, $commands );
-		return '<div id="definitions" style="display: none">' . $open
-			. implode( "\n", $definitions )
-			. $close . '</div>';
+		return count( $definitions ) > 0
+			? '<div id="definitions" style="display: none">' . $open
+				. implode( "\n", $definitions )
+				. $close . '</div>'
+			: '';
 	}
 
 	/**

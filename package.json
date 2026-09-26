@@ -1,13 +1,11 @@
 {
 	"name": "MathJax for MediaWiki",
 	"description": "A MediaWiki extension that renderes formulæ with MathJax",
-	"version": "3.1",
+	"version": "4.1",
 	"scripts": {
 		"test": "grunt test"
 	},
-	"dependencies": {
-		"mathjax-full": "*"
-	},
+	"dependencies": {},
 	"devDependencies": {
 		"eslint-config-wikimedia": "0.20.0",
 		"grunt": "1.4.0",
@@ -17,7 +15,8 @@
 		"stylelint-config-wikimedia": "0.10.3"
 	},
 	"eslintIgnore": [
-		"vendor/**"
+		"vendor/**",
+		"tex2mml/**"
 	],
 	"repository": {
 		"type": "git",

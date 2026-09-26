@@ -7,3 +7,6 @@
 [submodule "lualib/vendor/complex"]
 	path = lualib/vendor/complex
 	url = https://github.com/thenumbernine/complex-lua
+[submodule "tex2mml"]
+	path = tex2mml
+	url = https://github.com/alex-mashin/MathJaxTeX2MathML.git

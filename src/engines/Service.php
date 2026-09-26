@@ -16,7 +16,7 @@ class Service extends Base {
 	 */
 	public function tex2mml( string $html, string $config, string $lang ): string {
 		global $wgmjServiceUrl, $wgmjServiceTimeout;
-		$url = "$wgmjServiceUrl?config=yes&display=inline&lang=$lang";
+		$url = "$wgmjServiceUrl?lang=$lang";
 		// Create an HTTP request object.
 		$factory = MediaWikiServices::getInstance()->getHttpRequestFactory();
 		$req = $factory->create( $url, [
